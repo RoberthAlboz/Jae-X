@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Explosão de X Vermelhos</title>
+<style>
+  body { margin: 0; overflow: hidden; background: black; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let filling = false;
+let xPositions = [];
+let yPositions = [];
+
+function drawX(x, y, size, color) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x - size/2, y - size/2);
+  ctx.lineTo(x + size/2, y + size/2);
+  ctx.moveTo(x + size/2, y - size/2);
+  ctx.lineTo(x - size/2, y + size/2);
+  ctx.stroke();
+}
+
+// Cria novas posições de X
+function generateXs(count) {
+  for (let i = 0; i < count; i++) {
+    xPositions.push(Math.random() * canvas.width);
+    yPositions.push(Math.random() * canvas.height);
+  }
+}
+
+// Atualiza a tela
+function animate() {
+  if (filling) {
+    generateXs(50); // quantidade de X por frame
+    for (let i = 0; i < xPositions.length; i++) {
+      drawX(xPositions[i], yPositions[i], 20, 'red');
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+// Detecta tecla R
+document.addEventListener('keydown', (e) => {
+  if (e.key.toLowerCase() === 'r') {
+    filling = true;
+  }
+});
+
+animate();
+</script>
+</body>
+</html>
+
